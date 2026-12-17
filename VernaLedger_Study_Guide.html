@@ -1,0 +1,691 @@
+<!doctype html>
+<html lang="mr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="VernaLedger.AI technical interview study guide in Marathi">
+  <title>VernaLedger.AI — Technical Interview Study Guide</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --ink: #172033;
+      --muted: #526174;
+      --line: #cbd5e1;
+      --soft: #f1f5f9;
+      --accent: #14532d;
+      --accent-soft: #ecfdf5;
+      --code: #f8fafc;
+    }
+    * { box-sizing: border-box; }
+    html { background: #fff; }
+    body {
+      max-width: 1040px;
+      margin: 0 auto;
+      padding: 38px 48px 56px;
+      background: #fff;
+      color: var(--ink);
+      font: 15px/1.62 "Noto Sans Devanagari", "Mukta", "Nirmala UI", "Segoe UI", sans-serif;
+    }
+    h1, h2, h3, h4 { color: #0f172a; line-height: 1.28; break-after: avoid; }
+    h1 { margin: 0 0 8px; font-size: 2.25rem; letter-spacing: -.025em; }
+    h2 { margin: 30px 0 12px; padding-bottom: 7px; border-bottom: 2px solid var(--line); font-size: 1.55rem; }
+    h3 { margin: 23px 0 8px; font-size: 1.16rem; }
+    h4 { margin: 15px 0 6px; font-size: 1rem; }
+    p { margin: 8px 0 12px; }
+    ul, ol { margin: 7px 0 14px; padding-left: 24px; }
+    li { margin: 3px 0; }
+    a { color: #14532d; text-decoration: none; }
+    code, pre, .mono { font-family: "JetBrains Mono", "Cascadia Code", Consolas, monospace; }
+    code { overflow-wrap: anywhere; font-size: .91em; }
+    pre {
+      margin: 8px 0 14px;
+      padding: 12px 14px;
+      overflow-wrap: anywhere;
+      white-space: pre-wrap;
+      border: 1px solid var(--line);
+      border-left: 4px solid #15803d;
+      border-radius: 5px;
+      background: var(--code);
+      color: #102a43;
+      font-size: 11px;
+      line-height: 1.5;
+      break-inside: avoid;
+    }
+    table {
+      width: 100%;
+      margin: 10px 0 18px;
+      border-collapse: collapse;
+      font-size: 12px;
+      line-height: 1.45;
+      break-inside: auto;
+    }
+    thead { display: table-header-group; }
+    th, td { padding: 6px 8px; vertical-align: top; border: 1px solid var(--line); overflow-wrap: anywhere; }
+    th { background: #e2e8f0; text-align: left; color: #0f172a; }
+    tr { break-inside: avoid; }
+    td code { font-size: 10px; }
+    .cover {
+      padding: 24px 0 18px;
+      border-bottom: 3px solid var(--accent);
+    }
+    .eyebrow { color: var(--accent); font-weight: 800; letter-spacing: .08em; text-transform: uppercase; }
+    .subtitle { margin: 0; color: var(--muted); font-size: 1.1rem; }
+    .callout {
+      margin: 12px 0;
+      padding: 11px 14px;
+      border: 1px solid #86efac;
+      border-left: 4px solid #15803d;
+      background: var(--accent-soft);
+      break-inside: avoid;
+    }
+    .note { color: var(--muted); font-size: .9rem; }
+    .small { font-size: .88rem; }
+    .toc {
+      margin: 18px 0 24px;
+      padding: 14px 18px;
+      border: 1px solid var(--line);
+      background: #fafafa;
+    }
+    .toc ol { columns: 2; column-gap: 32px; }
+    .toc li { break-inside: avoid; }
+    .pill {
+      display: inline-block;
+      margin: 2px 3px 2px 0;
+      padding: 1px 7px;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      background: #fff;
+      font-size: 11px;
+      white-space: nowrap;
+    }
+    .page-start { break-before: page; page-break-before: always; }
+    .keep { break-inside: avoid; }
+    .schema-table th:nth-child(1) { width: 20%; }
+    .schema-table th:nth-child(2) { width: 12%; }
+    .schema-table th:nth-child(3) { width: 24%; }
+    .schema-table th:nth-child(4) { width: 44%; }
+    .query-table th:first-child { width: 52%; }
+    .query-table th:nth-child(2) { width: 29%; }
+    .query-table th:nth-child(3) { width: 19%; }
+    .qa { margin: 12px 0; padding: 0 0 10px; border-bottom: 1px solid #e2e8f0; break-inside: avoid; }
+    .qa h4 { margin-bottom: 4px; }
+    .footer { margin-top: 30px; padding-top: 9px; border-top: 1px solid var(--line); color: var(--muted); font-size: 11px; }
+    @page { size: A4; margin: 15mm 14mm 17mm; }
+    @media print {
+      html, body { background: #fff !important; color: #111827; }
+      body { max-width: none; margin: 0; padding: 0; font-size: 10.5pt; }
+      h1 { font-size: 24pt; }
+      h2 { font-size: 16pt; }
+      h3 { font-size: 12pt; }
+      table { font-size: 8pt; }
+      th, td { padding: 4px 5px; }
+      pre { font-size: 7.5pt; padding: 8px; }
+      .no-print { display: none !important; }
+      .page-start { break-before: page; page-break-before: always; }
+      a { color: inherit; }
+      .toc { break-inside: avoid; }
+      tr, pre, .callout, .qa { break-inside: avoid; }
+    }
+  </style>
+</head>
+<body>
+  <header class="cover">
+    <div class="eyebrow">Technical Interview Preparation · Marathi</div>
+    <h1>VernaLedger.AI</h1>
+    <p class="subtitle">Project Architecture, SQL आणि SQLite — अभ्यास मार्गदर्शक</p>
+    <p class="note">Repository मधील <code>api/index.py</code>, <code>public/</code>, <code>app.py</code> आणि <code>git_auto_sync.py</code> वर आधारित. जिथे README किंवा comments मध्ये मोठे दावे आहेत, तिथे प्रत्यक्ष implementation ला प्राधान्य दिले आहे.</p>
+  </header>
+
+  <nav class="toc" aria-label="अनुक्रमणिका">
+    <strong>अनुक्रमणिका</strong>
+    <ol>
+      <li><a href="#overview">Project overview व architecture</a></li>
+      <li><a href="#files">Folder structure</a></li>
+      <li><a href="#flow">Request-response flow</a></li>
+      <li><a href="#database">SQLite schema व relationships</a></li>
+      <li><a href="#sql">प्रत्यक्ष SQL query catalog</a></li>
+      <li><a href="#transactions">Transactions, ACID व consistency</a></li>
+      <li><a href="#security">SQL safety, export व GitOps</a></li>
+      <li><a href="#apis">FastAPI routes व Pydantic models</a></li>
+      <li><a href="#ai">OCR, RAG, voice व TTS</a></li>
+      <li><a href="#auth">Password hashing व RBAC</a></li>
+      <li><a href="#pitch">१-मिनिट elevator pitch</a></li>
+      <li><a href="#sql-qa">१५ SQL/SQLite interview प्रश्न</a></li>
+      <li><a href="#arch-qa">१० Architecture/AI/FastAPI प्रश्न</a></li>
+      <li><a href="#truths">Interview मध्ये प्रामाणिकपणे सांगण्यासारख्या मर्यादा</a></li>
+    </ol>
+  </nav>
+
+  <main>
+    <section id="overview">
+      <h2>१. Project Overview &amp; Architecture</h2>
+      <p><strong>VernaLedger.AI Merchant Pro v7.5</strong> हे किराणा दुकाने व लघु व्यापाऱ्यांसाठीचे multilingual ledger आणि billing application आहे. यात receipt scanner, voice billing, customer <em>Khata</em>, inventory, expenses, dashboard, CSV/XLSX export आणि business प्रश्नांसाठी AI assistant आहेत.</p>
+      <table>
+        <thead><tr><th>Layer</th><th>Implementation</th><th>भूमिका</th></tr></thead>
+        <tbody>
+          <tr><td>Frontend</td><td>HTML5, CSS3, Vanilla JavaScript; <code>public/</code></td><td>Single-page dashboard, forms, scanner, voice UI, localStorage cache व API calls.</td></tr>
+          <tr><td>HTTP API</td><td>FastAPI + Pydantic; <code>api/index.py</code></td><td>REST endpoints, validation, OCR/AI orchestration, SQLite CRUD, export, sync आणि WebSocket bridge.</td></tr>
+          <tr><td>Persistence</td><td>SQLite 3; local <code>ledger.db</code>, Vercel वर <code>/tmp/ledger.db</code></td><td>Users, receipts, Khata, stock, expenses, settings, audit events आणि deletion tombstones.</td></tr>
+          <tr><td>AI / OCR</td><td>Gemini Generative AI; optional Google Cloud Vision</td><td>Receipt image extraction, voice-transaction parsing, AI chat context.</td></tr>
+          <tr><td>Voice</td><td>Browser Web Speech API / MediaRecorder, backend Gemini, Edge-TTS, Google TTS fallback</td><td>Speech-to-text, audio-aware processing, spoken answer generation.</td></tr>
+          <tr><td>Runtime / deployment</td><td>Uvicorn local; Vercel serverless</td><td><code>app.py</code> local entry point; <code>vercel.json</code> route rewrites आणि function limit.</td></tr>
+        </tbody>
+      </table>
+      <div class="callout"><strong>महत्त्वाची अचूकता:</strong> SQL schema मध्ये स्वतंत्र <code>customers</code>, <code>sales</code> किंवा <code>roles</code> table नाही. Customer transactions <code>customer_khata</code> मध्ये आणि bills <code>receipts</code> मध्ये ठेवले जातात. त्यांच्या मध्ये declared Foreign Key नाही.</div>
+    </section>
+
+    <section id="files">
+      <h2>२. Folder Structure व महत्त्वाच्या Files</h2>
+      <pre>vernaledger-ai/
+├── api/
+│   └── index.py                 FastAPI app, SQLite schema, REST/WS APIs, AI logic
+├── public/
+│   ├── index.html               Served SPA markup
+│   ├── app.js                   Frontend state, UI, localStorage, API logic
+│   ├── style.css                Responsive UI styles
+│   ├── sw.js                    Network pass-through; clears caches/unregisters
+│   ├── manifest.webmanifest     Installable PWA metadata
+│   ├── assets/                  Browser-served background art
+│   └── icons/                   App icons
+├── index.html / app.js / style.css / sw.js / manifest.webmanifest
+│                               Root-level parallel copies/legacy frontend files
+├── app.py                       Local Uvicorn entry point; launches browser and Git sync
+├── git_auto_sync.py             SQLite-to-JSON snapshot + local commit/remote push loop
+├── data/live_ledger_snapshot.json   Seed/export snapshot data
+├── assets/                      Project assets
+├── icons/                       Root-level PWA icons
+├── reports/VernaLedger_Report.pdf Project report
+├── .env.example                 Environment variable template
+├── .streamlit/                  Streamlit config/secrets example (not main UI runtime)
+├── requirements.txt             Python dependencies
+├── vercel.json                  Vercel rewrites, headers, serverless function settings
+├── .gitignore                   Ignores DB, virtualenv, logs and related files
+├── run_local.bat                Windows local launcher
+└── run_git_sync.bat             Windows sync launcher</pre>
+      <p class="small"><code>api/index.py</code> शेवटी <code>public/</code> directory ला FastAPI <code>StaticFiles</code> म्हणून mount करते; म्हणून browser मधील runtime assets <code>public/</code> copies आहेत. Root copies सोबत दोन्ही ठिकाणी बदल एकसारखे आहेत असे गृहीत धरू नका. <code>app.py</code> मधील <code>app</code> हा <code>api.index.app</code> कडून import होतो.</p>
+    </section>
+
+    <section id="flow">
+      <h2>३. End-to-End Request–Response Flow</h2>
+      <h3>सामान्य API आणि billing</h3>
+      <ol>
+        <li>Browser <code>public/index.html</code> load करतो; <code>public/app.js</code> event handlers, UI state आणि API client सुरू करतो.</li>
+        <li>JavaScript <code>fetch()</code> ने <code>/api/…</code> वर JSON किंवा multipart payload पाठवतो. <code>apiCall()</code> ला 404/405/HTML मिळाल्यास non-API path fallback करून पाहतो.</li>
+        <li>Vercel मध्ये <code>vercel.json</code> rewrite request ला <code>/api/index.py?__path__=…</code> कडे पाठवते. Middleware rewrite headers/query व trailing slash normalize करते. Local run मध्ये Uvicorn थेट FastAPI routes हाताळतो.</li>
+        <li>FastAPI endpoint Pydantic model किंवा <code>UploadFile</code> input वाचतो. Endpoint SQLite connection उघडतो (<code>sqlite3.Row</code> row factory, WAL आणि synchronous=NORMAL pragmas).</li>
+        <li>जिथे AI लागतं तिथे backend API key वापरून Gemini किंवा Cloud Vision/Edge TTS provider call करतो; frontend कडे secrets पाठवले जात नाहीत.</li>
+        <li>Backend output JSON/bytes म्हणून परत करतो. Frontend UI व localStorage update करतो; periodic client-side sync <code>/api/sync</code> द्वारे local pending items server मध्ये merge करते.</li>
+      </ol>
+      <h3>Receipt OCR → ledger → stock/Khata</h3>
+      <p>Frontend image compress करून multipart <code>file</code> म्हणून <code>POST /api/ocr</code> पाठवतो. Backend SHA-256 image digest ने duplicate शोधतो, image orientation/color/contrast सुधारतो, Gemini ला structured JSON prompt व image देतो. Gemini फेल झाल्यास Cloud Vision text detection + local parser प्रयत्न होतो. <code>clean_json_str()</code> quantities/rates/grand total normalize करते. Duplicate नसल्यास एकाच SQLite connection मध्ये receipt insert, inventory deductions आणि invoice मध्ये credit/उधारी दिसल्यास Khata insert करून commit होते.</p>
+      <h3>WebSocket</h3>
+      <p><code>WS /api/live-chat</code> browser text frames ला Gemini Live upstream WebSocket कडे proxy करतो आणि upstream frames परत पाठवतो. API key backend मध्येच वापरली जाते. मात्र तपासलेल्या <code>public/app.js</code> मध्ये WebSocket वापरणारा client call दिसत नाही; route backend मध्ये उपलब्ध आहे, पण चालू frontend integration असल्याचा दावा करू नये.</p>
+    </section>
+
+    <section id="database" class="page-start">
+      <h2>४. SQLite Schema — प्रत्येक Table व Column</h2>
+      <p>खालील schema <code>api/index.py → init_db()</code> आणि receipts migration वर आधारित आहे. SQLite मध्ये declared column type हा affinity असतो. ज्या field साठी constraint दिलेला नाही, त्याला स्वतःहून <code>NOT NULL</code> किंवा <code>UNIQUE</code> लागू होत नाही.</p>
+      <h3><code>users</code></h3>
+      <table class="schema-table">
+        <thead><tr><th>Column</th><th>Type</th><th>Key / constraints</th><th>अर्थ</th></tr></thead>
+        <tbody>
+          <tr><td><code>username</code></td><td>TEXT</td><td>PRIMARY KEY; explicit <code>NOT NULL</code> नाही</td><td>Login username. SQLite च्या legacy rowid tables मध्ये non-INTEGER PRIMARY KEY ला explicit NOT NULL नसेल तर NULL caveat असू शकतो.</td></tr>
+          <tr><td><code>password_hash</code></td><td>TEXT</td><td>इतर constraint नाही</td><td>PBKDF2 digest hexadecimal स्वरूपात.</td></tr>
+          <tr><td><code>role</code></td><td>TEXT</td><td>DEFAULT 'Admin'</td><td>User role value; API authorization ने प्रत्यक्ष enforce केलेली नाही.</td></tr>
+          <tr><td><code>phone</code></td><td>TEXT</td><td>इतर constraint नाही</td><td>वापरकर्त्याचा फोन.</td></tr>
+        </tbody>
+      </table>
+      <h3><code>receipts</code></h3>
+      <table class="schema-table">
+        <thead><tr><th>Column</th><th>Type</th><th>Key / constraints</th><th>अर्थ</th></tr></thead>
+        <tbody>
+          <tr><td><code>id</code></td><td>INTEGER</td><td>PRIMARY KEY AUTOINCREMENT</td><td>Bill/receipt identifier.</td></tr>
+          <tr><td><code>vendor_name</code></td><td>TEXT</td><td>constraint नाही</td><td>Vendor किंवा customer/store label.</td></tr>
+          <tr><td><code>date</code></td><td>TEXT</td><td>constraint नाही</td><td>दिनांक; app साधारणतः YYYY-MM-DD ठेवते.</td></tr>
+          <tr><td><code>category</code></td><td>TEXT</td><td>constraint नाही</td><td>Bill category.</td></tr>
+          <tr><td><code>grand_total</code></td><td>REAL</td><td>constraint नाही</td><td>एकूण बिल.</td></tr>
+          <tr><td><code>raw_json</code></td><td>TEXT</td><td>constraint नाही</td><td>Items/quantities/rates यांचा serialized JSON.</td></tr>
+          <tr><td><code>image_hash</code></td><td>TEXT</td><td>constraint नाही; index आहे</td><td>OCR image SHA-256 duplicate detection key.</td></tr>
+          <tr><td><code>stock_deducted</code></td><td>INTEGER</td><td>migration मधील DEFAULT 0</td><td>Receipt save/update वेळी stock deduction झाल्याचा flag. नवीन schema मध्ये ALTER migration ने जोडला जातो.</td></tr>
+        </tbody>
+      </table>
+      <p class="small">मूळ <code>CREATE TABLE receipts</code> मध्ये <code>image_hash</code> column आहे; <code>init_db()</code> जुने DB तपासून नसल्यास <code>image_hash TEXT</code> आणि <code>stock_deducted INTEGER DEFAULT 0</code> जोडते. Fresh DB मध्ये stock_deducted थेट CREATE मध्ये नसून migration चालवून उपलब्ध होतो.</p>
+      <h3><code>customer_khata</code></h3>
+      <table class="schema-table">
+        <thead><tr><th>Column</th><th>Type</th><th>Key / constraints</th><th>अर्थ</th></tr></thead>
+        <tbody>
+          <tr><td><code>id</code></td><td>INTEGER</td><td>PRIMARY KEY AUTOINCREMENT</td><td>Khata ledger entry.</td></tr>
+          <tr><td><code>customer_name</code></td><td>TEXT</td><td>constraint नाही</td><td>ग्राहकाचे नाव; customer master वेगळा नाही.</td></tr>
+          <tr><td><code>phone</code></td><td>TEXT</td><td>constraint नाही</td><td>फोन नंबर.</td></tr>
+          <tr><td><code>amount</code></td><td>REAL</td><td>constraint नाही</td><td>Credit किंवा payment amount.</td></tr>
+          <tr><td><code>transaction_type</code></td><td>TEXT</td><td>constraint नाही</td><td>साधारणतः <code>Credit Given</code> किंवा <code>Payment Received</code>.</td></tr>
+          <tr><td><code>date</code></td><td>TEXT</td><td>constraint नाही</td><td>Transaction date.</td></tr>
+          <tr><td><code>due_date</code></td><td>TEXT</td><td>constraint नाही</td><td>देय तारीख.</td></tr>
+          <tr><td><code>notes</code></td><td>TEXT</td><td>constraint नाही</td><td>Transaction संदर्भ, उदा. receipt id.</td></tr>
+        </tbody>
+      </table>
+      <h3><code>shop_inventory</code></h3>
+      <table class="schema-table">
+        <thead><tr><th>Column</th><th>Type</th><th>Key / constraints</th><th>अर्थ</th></tr></thead>
+        <tbody>
+          <tr><td><code>id</code></td><td>INTEGER</td><td>PRIMARY KEY AUTOINCREMENT</td><td>Inventory row identifier.</td></tr>
+          <tr><td><code>item_name</code></td><td>TEXT</td><td>constraint नाही</td><td>वस्तूचे नाव.</td></tr>
+          <tr><td><code>stock_qty</code></td><td>REAL</td><td>constraint नाही</td><td>सध्याचा साठा.</td></tr>
+          <tr><td><code>unit</code></td><td>TEXT</td><td>DEFAULT 'pcs'</td><td>एकक, उदा. kg, liter, pcs.</td></tr>
+          <tr><td><code>alert_limit</code></td><td>REAL</td><td>DEFAULT 5.0</td><td>Low-stock alert threshold.</td></tr>
+          <tr><td><code>barcode</code></td><td>TEXT</td><td>constraint नाही</td><td>Barcode field; unique index नाही.</td></tr>
+          <tr><td><code>selling_price</code></td><td>REAL</td><td>DEFAULT 0.0</td><td>विक्री दर.</td></tr>
+        </tbody>
+      </table>
+      <h3><code>business_expenses</code></h3>
+      <table class="schema-table">
+        <thead><tr><th>Column</th><th>Type</th><th>Key / constraints</th><th>अर्थ</th></tr></thead>
+        <tbody>
+          <tr><td><code>id</code></td><td>INTEGER</td><td>PRIMARY KEY AUTOINCREMENT</td><td>Expense row id.</td></tr>
+          <tr><td><code>expense_title</code></td><td>TEXT</td><td>constraint नाही</td><td>खर्चाचे शीर्षक.</td></tr>
+          <tr><td><code>amount</code></td><td>REAL</td><td>constraint नाही</td><td>खर्चाची रक्कम.</td></tr>
+          <tr><td><code>category</code></td><td>TEXT</td><td>constraint नाही</td><td>खर्च category.</td></tr>
+          <tr><td><code>date</code></td><td>TEXT</td><td>constraint नाही</td><td>खर्चाची तारीख.</td></tr>
+          <tr><td><code>notes</code></td><td>TEXT</td><td>constraint नाही</td><td>अतिरिक्त नोंद.</td></tr>
+        </tbody>
+      </table>
+      <h3><code>audit_logs</code></h3>
+      <table class="schema-table">
+        <thead><tr><th>Column</th><th>Type</th><th>Key / constraints</th><th>अर्थ</th></tr></thead>
+        <tbody>
+          <tr><td><code>id</code></td><td>INTEGER</td><td>PRIMARY KEY AUTOINCREMENT</td><td>Audit event id.</td></tr>
+          <tr><td><code>username</code></td><td>TEXT</td><td>constraint नाही</td><td>घटना करणारा user label.</td></tr>
+          <tr><td><code>action</code></td><td>TEXT</td><td>constraint नाही</td><td>Login, receipt save, settings update इ. वर्णन.</td></tr>
+          <tr><td><code>timestamp</code></td><td>TEXT</td><td>constraint नाही</td><td>Event वेळ.</td></tr>
+        </tbody>
+      </table>
+      <h3><code>shop_settings</code></h3>
+      <table class="schema-table">
+        <thead><tr><th>Column</th><th>Type</th><th>Key / constraints</th><th>अर्थ</th></tr></thead>
+        <tbody>
+          <tr><td><code>key</code></td><td>TEXT</td><td>PRIMARY KEY; explicit <code>NOT NULL</code> नाही</td><td>Setting key, उदा. shop_name, phone, gemini_api_key. SQLite legacy rowid-table NULL caveat लागू होऊ शकतो.</td></tr>
+          <tr><td><code>value</code></td><td>TEXT</td><td>constraint नाही</td><td>Setting value string म्हणून.</td></tr>
+        </tbody>
+      </table>
+      <h3>Deletion tombstones: <code>deleted_receipts</code> आणि <code>deleted_khata</code></h3>
+      <p>दोन्ही tables चे columns सारखे आहेत. हे deleted record पुन्हा sync मध्ये येऊ नयेत म्हणून deletion id व signature ठेवतात.</p>
+      <table class="schema-table">
+        <thead><tr><th>Column</th><th>Type</th><th>Key / constraints</th><th>अर्थ</th></tr></thead>
+        <tbody>
+          <tr><td><code>id</code></td><td>INTEGER</td><td>PRIMARY KEY; AUTOINCREMENT नाही</td><td>मूळ receipt/Khata row चा id.</td></tr>
+          <tr><td><code>signature</code></td><td>TEXT</td><td>constraint नाही</td><td>Receipt साठी vendor/date/amount; Khata साठी customer/date/amount/type composite string.</td></tr>
+          <tr><td><code>deleted_at</code></td><td>TEXT</td><td>constraint नाही</td><td>Deletion timestamp.</td></tr>
+        </tbody>
+      </table>
+      <h3>Constraints व indexes — संपूर्ण inventory</h3>
+      <table>
+        <thead><tr><th>Object</th><th>Definition</th><th>काय enforce/वेगवान करते</th></tr></thead>
+        <tbody>
+          <tr><td>PKs</td><td><code>users.username</code>, <code>shop_settings.key</code>, प्रत्येक business table मधील <code>id</code>; tombstones मध्येही <code>id</code></td><td>Unique key; INTEGER PRIMARY KEY ids rowid aliases आहेत. कोणत्याही column वर explicit NOT NULL नाही. SQLite legacy rowid tables मध्ये TEXT PRIMARY KEY ला explicit NOT NULL नसेल तर NULL caveat लागू होऊ शकतो; AUTOINCREMENT फक्त receipts/Khata/inventory/expenses/log ids वर.</td></tr>
+          <tr><td>DEFAULTs</td><td><code>users.role='Admin'</code>; inventory <code>unit='pcs'</code>, <code>alert_limit=5.0</code>, <code>selling_price=0.0</code>; migrated receipt <code>stock_deducted=0</code></td><td>Insert मध्ये field न दिल्यास value भरते.</td></tr>
+          <tr><td>Explicit UNIQUE</td><td>अतिरिक्त UNIQUE constraints नाहीत; PK सोडून</td><td>Receipt duplicate रोखणारा unique constraint नाही. Code आधी SELECT करून duplicate तपासतो.</td></tr>
+          <tr><td>Foreign Keys</td><td>कोणतेही declared FOREIGN KEY नाहीत</td><td>Referential integrity SQLite schema स्तरावर enforce होत नाही.</td></tr>
+          <tr><td><code>idx_receipts_image_hash</code></td><td><code>CREATE INDEX … ON receipts(image_hash)</code></td><td>Image-hash duplicate lookup.</td></tr>
+          <tr><td><code>idx_deleted_receipts_sig</code></td><td><code>CREATE INDEX … ON deleted_receipts(signature)</code></td><td>Receipt tombstone signature lookup.</td></tr>
+          <tr><td><code>idx_deleted_khata_sig</code></td><td><code>CREATE INDEX … ON deleted_khata(signature)</code></td><td>Khata tombstone signature lookup.</td></tr>
+        </tbody>
+      </table>
+      <h3>Relationships चे सोपे चित्र</h3>
+      <pre>users (username PK)                shop_settings (key PK)
+        │                                      │
+        └─ action label → audit_logs           └─ store-wide key/value settings
+
+receipts (id PK)     customer_khata (id PK)   shop_inventory (id PK)
+  raw_json मध्ये      customer_name/phone      स्वतंत्र stock rows
+  items JSON           string fields            receipt id FK नाही
+
+business_expenses (id PK)     deleted_receipts / deleted_khata
+  स्वतंत्र expense rows         sync साठी tombstone id + signature
+
+टीप: diagram मधील तुटक/नावाधारित संबंध code-level आहेत; SQL FOREIGN KEY नाहीत.
+customer_khata हे customer master नसून प्रत्येक credit/payment चा append-only ledger आहे.</pre>
+    </section>
+
+    <section id="sql" class="page-start">
+      <h2>५. Code मधील Actual SQL Query Catalog</h2>
+      <p>खाली unique SQL templates आणि ते execute होणारे exact function names दिले आहेत. Dynamic bulk DELETE मध्ये identifiers user input मधून जोडले जात नाहीत; <code>?</code> placeholder count request list च्या length वरून तयार होतो. Python source file query प्रत्येक वेळी <code>api/index.py</code> आहे, अपवादाने स्पष्टपणे नमूद केलेला GitOps query <code>git_auto_sync.py</code> मध्ये आहे. समान template अनेक function मध्ये वापरला असल्यास सर्व functions दिले आहेत.</p>
+      <h3>Schema setup, migration व seed — <code>init_db()</code></h3>
+      <table class="query-table">
+        <thead><tr><th>Actual SQL template</th><th>कुठे</th><th>कारण</th></tr></thead>
+        <tbody>
+          <tr><td><code>CREATE TABLE IF NOT EXISTS users (username TEXT PRIMARY KEY, password_hash TEXT, role TEXT DEFAULT 'Admin', phone TEXT)</code></td><td><code>api/index.py · init_db</code></td><td>User credentials व role.</td></tr>
+          <tr><td><code>CREATE TABLE IF NOT EXISTS receipts (id INTEGER PRIMARY KEY AUTOINCREMENT, vendor_name TEXT, date TEXT, category TEXT, grand_total REAL, raw_json TEXT, image_hash TEXT)</code></td><td><code>api/index.py · init_db</code></td><td>OCR/billing receipts. <code>stock_deducted</code> नंतर migration.</td></tr>
+          <tr><td><code>PRAGMA table_info(receipts)</code>; <code>ALTER TABLE receipts ADD COLUMN image_hash TEXT</code>; <code>ALTER TABLE receipts ADD COLUMN stock_deducted INTEGER DEFAULT 0</code></td><td><code>api/index.py · init_db</code></td><td>जुन्या DB च्या columns ची तपासणी आणि backward-compatible migration.</td></tr>
+          <tr><td><code>CREATE INDEX IF NOT EXISTS idx_receipts_image_hash ON receipts(image_hash)</code></td><td><code>api/index.py · init_db</code></td><td>OCR duplicate check.</td></tr>
+          <tr><td><code>CREATE TABLE IF NOT EXISTS customer_khata (id INTEGER PRIMARY KEY AUTOINCREMENT, customer_name TEXT, phone TEXT, amount REAL, transaction_type TEXT, date TEXT, due_date TEXT, notes TEXT)</code></td><td><code>api/index.py · init_db</code></td><td>Credit/payment ledger.</td></tr>
+          <tr><td><code>CREATE TABLE IF NOT EXISTS shop_inventory (id INTEGER PRIMARY KEY AUTOINCREMENT, item_name TEXT, stock_qty REAL, unit TEXT DEFAULT 'pcs', alert_limit REAL DEFAULT 5.0, barcode TEXT, selling_price REAL DEFAULT 0.0)</code></td><td><code>api/index.py · init_db</code></td><td>Stock catalog.</td></tr>
+          <tr><td><code>CREATE TABLE IF NOT EXISTS business_expenses (id INTEGER PRIMARY KEY AUTOINCREMENT, expense_title TEXT, amount REAL, category TEXT, date TEXT, notes TEXT)</code></td><td><code>api/index.py · init_db</code></td><td>Expense ledger.</td></tr>
+          <tr><td><code>CREATE TABLE IF NOT EXISTS audit_logs (id INTEGER PRIMARY KEY AUTOINCREMENT, username TEXT, action TEXT, timestamp TEXT)</code></td><td><code>api/index.py · init_db</code></td><td>Audit/activity events.</td></tr>
+          <tr><td><code>CREATE TABLE IF NOT EXISTS shop_settings (key TEXT PRIMARY KEY, value TEXT)</code></td><td><code>api/index.py · init_db</code></td><td>Key/value configuration.</td></tr>
+          <tr><td><code>CREATE TABLE IF NOT EXISTS deleted_receipts (id INTEGER PRIMARY KEY, signature TEXT, deleted_at TEXT)</code>; <code>CREATE INDEX IF NOT EXISTS idx_deleted_receipts_sig ON deleted_receipts(signature)</code></td><td><code>api/index.py · init_db</code></td><td>Receipt tombstones.</td></tr>
+          <tr><td><code>CREATE TABLE IF NOT EXISTS deleted_khata (id INTEGER PRIMARY KEY, signature TEXT, deleted_at TEXT)</code>; <code>CREATE INDEX IF NOT EXISTS idx_deleted_khata_sig ON deleted_khata(signature)</code></td><td><code>api/index.py · init_db</code></td><td>Khata tombstones.</td></tr>
+          <tr><td><code>SELECT COUNT(*) FROM shop_settings</code>; <code>INSERT OR IGNORE INTO shop_settings (key, value) VALUES (?, ?)</code></td><td><code>api/index.py · init_db</code></td><td>Settings रिकामी असल्यास default settings.</td></tr>
+          <tr><td><code>SELECT COUNT(*) FROM users</code>; <code>INSERT OR IGNORE INTO users VALUES ('admin', ?, 'Admin', '9999999999')</code>; तसेच <code>'sanket'</code> साठी समान INSERT</td><td><code>api/index.py · init_db</code></td><td>रिकाम्या users table मध्ये demo/admin users.</td></tr>
+          <tr><td><code>SELECT COUNT(*) FROM shop_inventory</code>; <code>DELETE FROM shop_inventory</code>; <code>INSERT INTO shop_inventory (item_name, stock_qty, unit, alert_limit, selling_price) VALUES (?, ?, ?, ?, ?)</code></td><td><code>api/index.py · init_db</code></td><td>Rows 50 पेक्षा कमी असल्यास default 50 किराणा वस्तू पुन्हा seed.</td></tr>
+          <tr><td><code>SELECT COUNT(*) FROM receipts</code>; <code>INSERT OR IGNORE INTO receipts (id, vendor_name, date, category, grand_total, raw_json, image_hash, stock_deducted) VALUES (?, ?, ?, ?, ?, ?, ?, ?)</code>; <code>INSERT OR IGNORE INTO customer_khata (id, customer_name, phone, amount, transaction_type, date, due_date, notes) VALUES (?, ?, ?, ?, ?, ?, ?, ?)</code></td><td><code>api/index.py · init_db</code></td><td>रिकामी receipts table असल्यास snapshot मधून receipts आणि Khata hydrate.</td></tr>
+          <tr><td><code>PRAGMA journal_mode = WAL</code>; <code>PRAGMA synchronous = NORMAL</code></td><td><code>api/index.py · get_db</code></td><td>प्रत्येक connection साठी journal/durability configuration.</td></tr>
+        </tbody>
+      </table>
+      <h3>Authentication, settings, activity — <code>login</code>, <code>register_user</code>, <code>forgot_password</code>, <code>get_shop_settings</code>, <code>save_shop_settings</code>, <code>log_activity</code>, <code>get_api_keys_pool</code></h3>
+      <table class="query-table">
+        <thead><tr><th>SQL template</th><th>Function</th><th>उद्देश</th></tr></thead>
+        <tbody>
+          <tr><td><code>SELECT password_hash, role, phone FROM users WHERE LOWER(username) = ?</code></td><td><code>login</code></td><td>Normalized username वरून login row शोधणे.</td></tr>
+          <tr><td><code>SELECT value FROM shop_settings WHERE key = 'shop_name'</code></td><td><code>login</code></td><td>Login response मध्ये shop name.</td></tr>
+          <tr><td><code>SELECT username FROM users WHERE LOWER(username) = ?</code></td><td><code>register_user</code></td><td>Username आधीपासून आहे का ते तपासणे.</td></tr>
+          <tr><td><code>INSERT INTO users (username, password_hash, role, phone) VALUES (?, ?, ?, ?)</code></td><td><code>register_user</code></td><td>नवीन account.</td></tr>
+          <tr><td><code>INSERT OR REPLACE INTO shop_settings (key, value) VALUES ('shop_name', ?)</code>; phone साठी समान template</td><td><code>register_user</code></td><td>Registration सोबत दुकानाचे नाव/फोन जतन.</td></tr>
+          <tr><td><code>SELECT username, phone FROM users WHERE LOWER(username) = ?</code>; पर्यायी <code>SELECT username, phone FROM users WHERE phone = ?</code></td><td><code>forgot_password</code></td><td>Username किंवा phone वर account lookup.</td></tr>
+          <tr><td><code>UPDATE users SET password_hash = ? WHERE username = ?</code></td><td><code>forgot_password</code></td><td>Password digest बदलणे.</td></tr>
+          <tr><td><code>SELECT key, value FROM shop_settings</code></td><td><code>get_shop_settings</code>, <code>rag_chat</code></td><td>Settings response व AI store profile.</td></tr>
+          <tr><td><code>INSERT OR REPLACE INTO shop_settings (key, value) VALUES (?, ?)</code></td><td><code>save_shop_settings</code>, <code>sync_client_data</code></td><td>Settings upsert/sync.</td></tr>
+          <tr><td><code>SELECT value FROM shop_settings WHERE key = 'gemini_api_key'</code></td><td><code>get_api_keys_pool</code></td><td>Database मध्ये दिलेली Gemini key वाचणे.</td></tr>
+          <tr><td><code>INSERT INTO audit_logs (username, action, timestamp) VALUES (?, ?, ?)</code></td><td><code>log_activity</code></td><td>Activity event.</td></tr>
+        </tbody>
+      </table>
+      <h3>Dashboard व inventory deduction — <code>get_dashboard_metrics</code>, <code>deduct_inventory_stock</code></h3>
+      <table class="query-table">
+        <thead><tr><th>SQL template</th><th>Function</th><th>उद्देश</th></tr></thead>
+        <tbody>
+          <tr><td><code>SELECT SUM(grand_total) FROM receipts</code>; <code>SELECT COUNT(*) FROM receipts</code></td><td><code>get_dashboard_metrics</code></td><td>Total sales, bill count; Python मध्ये average ticket.</td></tr>
+          <tr><td><code>SELECT SUM(amount) FROM customer_khata WHERE transaction_type = 'Credit Given'</code>; <code>… 'Payment Received'</code></td><td><code>get_dashboard_metrics</code></td><td>Credit आणि received payment; Python मध्ये pending amount.</td></tr>
+          <tr><td><code>SELECT SUM(amount) FROM business_expenses</code></td><td><code>get_dashboard_metrics</code></td><td>Total expense.</td></tr>
+          <tr><td><code>SELECT COUNT(*) FROM shop_inventory WHERE stock_qty &lt;= alert_limit</code></td><td><code>get_dashboard_metrics</code></td><td>Low stock count.</td></tr>
+          <tr><td><code>SELECT id, vendor_name, date, category, grand_total FROM receipts ORDER BY id DESC LIMIT 5</code></td><td><code>get_dashboard_metrics</code></td><td>अलीकडील ५ bills.</td></tr>
+          <tr><td><code>SELECT id, item_name, stock_qty, unit, alert_limit, selling_price FROM shop_inventory</code></td><td><code>deduct_inventory_stock</code></td><td>Receipt item ला inventory row match करणे.</td></tr>
+          <tr><td><code>UPDATE shop_inventory SET stock_qty = ? WHERE id = ?</code></td><td><code>deduct_inventory_stock</code></td><td>Stock quantity <code>MAX(0, current - billed)</code> करून साठवणे.</td></tr>
+        </tbody>
+      </table>
+      <h3>OCR, voice billing व receipt save — <code>_execute_ocr_bytes</code>, <code>process_voice_billing</code>, <code>save_or_update_receipt</code></h3>
+      <table class="query-table">
+        <thead><tr><th>SQL template</th><th>Function</th><th>उद्देश</th></tr></thead>
+        <tbody>
+          <tr><td><code>SELECT id, vendor_name, date, category, grand_total, raw_json FROM receipts WHERE image_hash = ? AND grand_total &gt; 0 ORDER BY id DESC LIMIT 1</code></td><td><code>_execute_ocr_bytes</code></td><td>Image digest वर duplicate OCR response.</td></tr>
+          <tr><td><code>SELECT id, vendor_name, date, category, grand_total, raw_json FROM receipts WHERE (date = ? AND ABS(grand_total - ?) &lt; 0.01 AND LOWER(TRIM(vendor_name)) = LOWER(TRIM(?)) AND grand_total &gt; 0) OR (image_hash = ? AND grand_total &gt; 0) ORDER BY id DESC LIMIT 1</code></td><td><code>_execute_ocr_bytes</code></td><td>Semantic/date+amount+vendor किंवा exact image duplicate check.</td></tr>
+          <tr><td><code>INSERT INTO receipts (vendor_name, date, category, grand_total, raw_json, image_hash, stock_deducted) VALUES (?, ?, ?, ?, ?, ?, 1)</code></td><td><code>_execute_ocr_bytes</code></td><td>OCR bill save; static stock flag 1.</td></tr>
+          <tr><td><code>INSERT INTO customer_khata (customer_name, phone, amount, transaction_type, date, due_date, notes) VALUES (?, ?, ?, ?, ?, ?, ?)</code></td><td><code>_execute_ocr_bytes</code>; <code>process_voice_billing</code>; <code>rag_chat</code>; <code>add_khata_entry</code>; <code>sync_client_data</code></td><td>OCR/voice credit auto-entry, explicit Khata, AI action, restored sync entry.</td></tr>
+          <tr><td><code>INSERT INTO receipts (vendor_name, date, category, grand_total, raw_json, stock_deducted) VALUES (?, ?, ?, ?, ?, 1)</code></td><td><code>process_voice_billing</code>; <code>save_or_update_receipt</code></td><td>Voice-generated bill किंवा नवीन saved bill.</td></tr>
+          <tr><td><code>SELECT stock_deducted FROM receipts WHERE id = ?</code></td><td><code>save_or_update_receipt</code></td><td>Update path मध्ये stock पूर्वी deduct झाला का.</td></tr>
+          <tr><td><code>UPDATE receipts SET vendor_name = ?, date = ?, category = ?, grand_total = ?, raw_json = ?, stock_deducted = 1 WHERE id = ?</code></td><td><code>save_or_update_receipt</code></td><td>Existing receipt update.</td></tr>
+          <tr><td><code>SELECT id, stock_deducted FROM receipts WHERE (date = ? AND ABS(grand_total - ?) &lt; 0.01 AND LOWER(vendor_name) = LOWER(?)) ORDER BY id DESC LIMIT 1</code></td><td><code>save_or_update_receipt</code></td><td>Save करण्याआधी संभाव्य duplicate bill.</td></tr>
+          <tr><td><code>UPDATE receipts SET stock_deducted = 1 WHERE id = ?</code></td><td><code>save_or_update_receipt</code></td><td>Duplicate receipt साठी पहिल्यांदा stock deduct झाल्यावर flag.</td></tr>
+        </tbody>
+      </table>
+      <h3>Receipt/Khata CRUD आणि tombstones</h3>
+      <table class="query-table">
+        <thead><tr><th>SQL template</th><th>Function</th><th>उद्देश</th></tr></thead>
+        <tbody>
+          <tr><td><code>SELECT * FROM receipts ORDER BY id DESC</code></td><td><code>export_receipts_excel</code>, <code>export_receipts_csv</code>, <code>get_receipts</code></td><td>पूर्ण receipt list/export.</td></tr>
+          <tr><td><code>SELECT * FROM receipts WHERE vendor_name LIKE ? OR category LIKE ? OR date LIKE ? ORDER BY id DESC</code></td><td><code>get_receipts</code></td><td>Parameterized search.</td></tr>
+          <tr><td><code>SELECT id FROM receipts WHERE vendor_name = ? AND date = ? AND ABS(grand_total - ?) &lt; 0.01</code></td><td><code>sync_client_data</code></td><td>Receipt sync duplicate check.</td></tr>
+          <tr><td><code>SELECT id, vendor_name, date, grand_total FROM receipts WHERE id = ?</code></td><td><code>delete_receipt</code></td><td>Delete करण्याआधी tombstone signature तयार करणे.</td></tr>
+          <tr><td><code>SELECT vendor_name, date, grand_total FROM receipts WHERE id = ?</code></td><td><code>bulk_delete_receipts</code></td><td>Bulk deletion signatures.</td></tr>
+          <tr><td><code>SELECT id, vendor_name, date, grand_total FROM receipts</code></td><td><code>delete_all_receipts</code></td><td>सर्व bills साठी tombstones तयार करणे.</td></tr>
+          <tr><td><code>INSERT OR REPLACE INTO deleted_receipts (id, signature, deleted_at) VALUES (?, ?, ?)</code></td><td><code>delete_receipt</code>, <code>bulk_delete_receipts</code>, <code>delete_all_receipts</code>, <code>sync_client_data</code></td><td>Deletion tombstone upsert.</td></tr>
+          <tr><td><code>DELETE FROM receipts WHERE id = ?</code>; <code>DELETE FROM receipts</code></td><td><code>delete_receipt</code>, <code>sync_client_data</code>; <code>delete_all_receipts</code></td><td>एका receipt किंवा संपूर्ण receipt ledger मधून deletion.</td></tr>
+          <tr><td><code>DELETE FROM receipts WHERE id IN (?, …)</code> (प्रत्येक id साठी code-generated <code>?</code>)</td><td><code>bulk_delete_receipts</code></td><td>Bulk delete; ids parameters म्हणून bind होतात.</td></tr>
+          <tr><td><code>SELECT id FROM deleted_receipts</code>; <code>SELECT signature FROM deleted_receipts WHERE signature != ''</code></td><td><code>get_receipt_tombstones</code>, <code>sync_client_data</code></td><td>Deleted ids/signatures clients ला देणे व restore filter set बनवणे.</td></tr>
+          <tr><td><code>SELECT * FROM customer_khata ORDER BY id DESC</code></td><td><code>get_khata</code></td><td>Khata transactions; per-customer summary Python मध्ये.</td></tr>
+          <tr><td><code>SELECT id, customer_name, date, amount, transaction_type FROM customer_khata</code></td><td><code>delete_all_khata</code></td><td>सर्व entries साठी tombstone signature.</td></tr>
+          <tr><td><code>SELECT customer_name, date, amount, transaction_type FROM customer_khata WHERE id = ?</code></td><td><code>delete_khata_entry</code>, <code>bulk_delete_khata</code></td><td>Khata delete signatures.</td></tr>
+          <tr><td><code>INSERT OR REPLACE INTO deleted_khata (id, signature, deleted_at) VALUES (?, ?, ?)</code></td><td><code>delete_khata_entry</code>, <code>bulk_delete_khata</code>, <code>delete_all_khata</code>, <code>sync_client_data</code></td><td>Khata tombstone upsert.</td></tr>
+          <tr><td><code>DELETE FROM customer_khata WHERE id = ?</code>; <code>DELETE FROM customer_khata</code></td><td><code>delete_khata_entry</code>, <code>sync_client_data</code>; <code>delete_all_khata</code></td><td>Single किंवा all rows delete.</td></tr>
+          <tr><td><code>DELETE FROM customer_khata WHERE id IN (?, …)</code></td><td><code>bulk_delete_khata</code></td><td>Bulk delete; bound ids.</td></tr>
+          <tr><td><code>SELECT id FROM deleted_khata</code>; <code>SELECT signature FROM deleted_khata WHERE signature != ''</code></td><td><code>get_khata_tombstones</code>, <code>sync_client_data</code></td><td>Deleted Khata ids/signatures व resurrection prevention.</td></tr>
+          <tr><td><code>SELECT id FROM customer_khata WHERE customer_name = ? AND date = ? AND ABS(amount - ?) &lt; 0.01 AND transaction_type = ?</code></td><td><code>sync_client_data</code></td><td>Khata duplicate detection.</td></tr>
+        </tbody>
+      </table>
+      <h3>Inventory, expenses आणि client sync</h3>
+      <table class="query-table">
+        <thead><tr><th>SQL template</th><th>Function</th><th>उद्देश</th></tr></thead>
+        <tbody>
+          <tr><td><code>SELECT * FROM shop_inventory ORDER BY id ASC</code></td><td><code>get_inventory</code></td><td>Inventory list.</td></tr>
+          <tr><td><code>DELETE FROM shop_inventory</code>; <code>INSERT INTO shop_inventory (item_name, stock_qty, unit, alert_limit, selling_price) VALUES (?, ?, ?, ?, ?)</code></td><td><code>reset_default_inventory</code></td><td>Default 50 items reset; <code>executemany</code> वापरते.</td></tr>
+          <tr><td>वरीलच inventory <code>INSERT</code></td><td><code>add_inventory_item</code></td><td>एक item add.</td></tr>
+          <tr><td><code>DELETE FROM shop_inventory WHERE id = ?</code></td><td><code>delete_inventory_item</code></td><td>एक inventory row delete.</td></tr>
+          <tr><td><code>SELECT * FROM business_expenses ORDER BY id DESC</code></td><td><code>get_expenses</code></td><td>Expense list.</td></tr>
+          <tr><td><code>INSERT INTO business_expenses (expense_title, amount, category, date, notes) VALUES (?, ?, ?, ?, ?)</code></td><td><code>add_expense</code>, <code>rag_chat</code>, <code>sync_client_data</code></td><td>Manual expense, AI-detected expense किंवा restored expense insert.</td></tr>
+          <tr><td><code>DELETE FROM business_expenses WHERE id = ?</code></td><td><code>delete_expense</code></td><td>एक expense delete.</td></tr>
+          <tr><td><code>SELECT vendor_name, date, grand_total FROM receipts WHERE id = ?</code>; <code>SELECT customer_name, date, amount, transaction_type FROM customer_khata WHERE id = ?</code></td><td><code>sync_client_data</code></td><td>Client-originated delete साठी signatures.</td></tr>
+          <tr><td><code>SELECT id FROM receipts WHERE vendor_name = ? AND date = ? AND ABS(grand_total - ?) &lt; 0.01</code></td><td><code>sync_client_data</code></td><td>Incoming receipt duplicate check.</td></tr>
+          <tr><td><code>INSERT INTO receipts (vendor_name, date, category, grand_total, raw_json, image_hash) VALUES (?, ?, ?, ?, ?, ?)</code></td><td><code>sync_client_data</code></td><td>नवीन, deleted नसलेला receipt restore.</td></tr>
+          <tr><td><code>SELECT id FROM business_expenses WHERE expense_title = ? AND date = ? AND ABS(amount - ?) &lt; 0.01</code></td><td><code>sync_client_data</code></td><td>Incoming expense duplicate check.</td></tr>
+          <tr><td><code>SELECT name FROM sqlite_master WHERE type='table' AND name='deleted_khata'</code></td><td><code>git_auto_sync.py · export_live_snapshot</code></td><td>Optional tombstone table उपलब्ध आहे का पाहणे.</td></tr>
+          <tr><td><code>SELECT * FROM receipts ORDER BY id DESC</code></td><td><code>git_auto_sync.py · export_live_snapshot</code></td><td>Snapshot साठी receipts rows वाचणे.</td></tr>
+          <tr><td><code>SELECT * FROM customer_khata ORDER BY id DESC</code></td><td><code>git_auto_sync.py · export_live_snapshot</code></td><td>Snapshot साठी Khata rows.</td></tr>
+          <tr><td><code>SELECT * FROM shop_inventory ORDER BY id ASC</code></td><td><code>git_auto_sync.py · export_live_snapshot</code></td><td>Snapshot साठी inventory rows.</td></tr>
+          <tr><td><code>SELECT * FROM business_expenses ORDER BY id DESC</code></td><td><code>git_auto_sync.py · export_live_snapshot</code></td><td>Snapshot साठी expense rows.</td></tr>
+          <tr><td><code>SELECT * FROM deleted_receipts ORDER BY id DESC</code>; <code>SELECT * FROM deleted_khata ORDER BY id DESC</code></td><td><code>git_auto_sync.py · export_live_snapshot</code></td><td>Snapshot मध्ये receipt व Khata tombstones.</td></tr>
+        </tbody>
+      </table>
+      <h3>AI Business Studio aggregate/context queries — <code>rag_chat</code></h3>
+      <table class="query-table">
+        <thead><tr><th>SQL template</th><th>Function</th><th>कशासाठी data</th></tr></thead>
+        <tbody>
+          <tr><td><code>SELECT SUM(grand_total) FROM receipts</code>; <code>SELECT COUNT(*) FROM receipts</code></td><td><code>rag_chat</code></td><td>Total sales व bill count.</td></tr>
+          <tr><td><code>SELECT SUM(grand_total) FROM receipts WHERE date = ?</code></td><td><code>rag_chat</code></td><td>आजची विक्री.</td></tr>
+          <tr><td><code>SELECT vendor_name, date, grand_total FROM receipts ORDER BY id DESC LIMIT 5</code></td><td><code>rag_chat</code></td><td>Recent receipts.</td></tr>
+          <tr><td><code>SELECT COALESCE(SUM(amount), 0) FROM customer_khata WHERE transaction_type LIKE '%Credit%' OR transaction_type LIKE '%उधारी%'</code></td><td><code>rag_chat</code></td><td>Credit total.</td></tr>
+          <tr><td><code>SELECT COALESCE(SUM(amount), 0) FROM customer_khata WHERE transaction_type LIKE '%Payment%' OR transaction_type LIKE '%जमा%' OR transaction_type LIKE '%वसुली%'</code></td><td><code>rag_chat</code></td><td>Payment total.</td></tr>
+          <tr><td><code>SELECT customer_name, amount, transaction_type FROM customer_khata</code></td><td><code>rag_chat</code></td><td>Customer-wise dues Python मध्ये calculate.</td></tr>
+          <tr><td><code>SELECT item_name, stock_qty, unit, alert_limit, selling_price FROM shop_inventory ORDER BY stock_qty ASC</code></td><td><code>rag_chat</code></td><td>संपूर्ण stock व low-stock items.</td></tr>
+          <tr><td><code>SELECT SUM(amount) FROM business_expenses</code>; <code>SELECT SUM(amount) FROM business_expenses WHERE date = ?</code></td><td><code>rag_chat</code></td><td>Total व आजचे खर्च.</td></tr>
+          <tr><td><code>SELECT expense_title, category, amount, date FROM business_expenses ORDER BY id DESC LIMIT 5</code></td><td><code>rag_chat</code></td><td>Recent expenses.</td></tr>
+          <tr><td><code>INSERT INTO customer_khata (customer_name, phone, amount, transaction_type, date, due_date, notes) VALUES (?, ?, ?, ?, ?, ?, ?)</code>; <code>INSERT INTO business_expenses (expense_title, amount, category, date, notes) VALUES (?, ?, ?, ?, ?)</code></td><td><code>rag_chat</code></td><td>AI/native-audio वा text command ने ओळखलेली credit/payment/expense action.</td></tr>
+        </tbody>
+      </table>
+      <h3>प्रत्यक्ष JOIN query आहे का?</h3>
+      <p>Code मध्ये SQL <code>JOIN</code> statement नाही. Dashboard आणि RAG अनेक tables वर स्वतंत्र aggregate queries करतात. Customer balance <code>get_khata()</code> व <code>rag_chat()</code> मध्ये Python dictionary/loop वापरून जुळवला जातो. Receipt items <code>raw_json</code> मधील JSON आहेत, relational child table नाहीत.</p>
+    </section>
+
+    <section id="transactions" class="page-start">
+      <h2>६. Transactions, ACID व Data Consistency</h2>
+      <h3>SQLite व्यवहार कसे चालतात?</h3>
+      <ul>
+        <li><code>get_db()</code> प्रत्येक request/function साठी connection उघडतो आणि <code>sqlite3.Row</code> वापरतो; PRAGMA <code>journal_mode=WAL</code> व <code>synchronous=NORMAL</code> सेट करण्याचा प्रयत्न होतो.</li>
+        <li>Writes नंतर code मध्ये <code>conn.commit()</code> आहे. स्पष्ट <code>BEGIN</code>, savepoint किंवा व्यापक <code>rollback()</code> pattern नाही; SQLite Python driver च्या implicit transaction behavior वर अवलंबून आहे.</li>
+        <li>OCR flow: receipt insert + inventory quantity updates + optional Khata insert हे एकाच connection वर होतात; शेवटी एक commit. त्यामुळे successful commit वेळी हे बदल एकत्र persist होतात.</li>
+        <li>Voice billing मध्ये receipt, stock deductions आणि optional Khata देखील एकाच connection व commit मध्ये. Local fallback branch मध्ये receipt/stock commit होतात; credit keyword insertion फक्त AI path मधील मुख्य flow मध्ये आहे.</li>
+        <li>Receipt update मध्ये stock आधी deduct नसेल तर deduction आणि update नंतर commit; duplicate path stock flag update करतो. नवीन insert path मध्ये deduction आणि receipt insert एकाच connection वर.</li>
+        <li>Khata ही balance field असलेली mutable customer row नाही: प्रत्येक credit/payment ही नवीन ledger entry. Outstanding balance हा credits minus payments असा application calculation आहे.</li>
+        <li>Delete करताना आधी tombstone upsert आणि मग target row delete; त्यानंतर commit. Sync मध्ये tombstone ids/signatures पाहून जुन्या clients कडून deleted record पुन्हा insert होणे रोखले जाते.</li>
+      </ul>
+      <h3>ACID — interview answer</h3>
+      <table>
+        <thead><tr><th>Property</th><th>SQLite मध्ये अर्थ</th><th>VernaLedger code मध्ये</th></tr></thead>
+        <tbody>
+          <tr><td>Atomicity</td><td>एक transaction पूर्ण होतो किंवा rollback होतो.</td><td>Receipt + stock + optional Khata एक connection व commit मध्ये आहेत. Explicit rollback/error transaction wrapper नाही, त्यामुळे error paths तपासणे आणि सुधारणा करणे आवश्यक.</td></tr>
+          <tr><td>Consistency</td><td>Constraints व application rules नंतर data valid state मध्ये राहतो.</td><td>PKs आहेत; units/amount rules मुख्यतः Python validation मध्ये. FK/amount CHECK/NOT NULL constraints नाहीत; inventory stock Python मध्ये 0 पेक्षा खाली जाऊ देत नाही.</td></tr>
+          <tr><td>Isolation</td><td>Concurrent transactions मध्ये writes/reads नियंत्रित होतात.</td><td>SQLite locking व WAL वापरतो. WAL readers आणि writer यांना चांगले concurrent behavior देतो, पण अनेक concurrent writers ची scalability मर्यादितच.</td></tr>
+          <tr><td>Durability</td><td>Commit नंतर changes टिकतात.</td><td>Local SQLite commit + WAL; synchronous=NORMAL durability trade-off करतो. Vercel <code>/tmp</code> ephemeral आहे, म्हणून production durability हमी नाही.</td></tr>
+        </tbody>
+      </table>
+      <div class="callout"><strong>सुधारण्याचा मुद्दा:</strong> billing core operation ला <code>with conn:</code> transaction context / explicit rollback + <code>finally: conn.close()</code> देणे, failure injection tests लिहिणे, आणि receipt/inventory consistency audit करणे उचित. सध्याची अंमलबजावणी practical atomic grouping करते, पण सर्व endpoints मध्ये standardized transaction boundary नाही.</div>
+    </section>
+
+    <section id="security">
+      <h2>७. SQL Injection, Export आणि GitOps Snapshot</h2>
+      <h3>SQL injection prevention</h3>
+      <p>बहुतेक SQL values <code>?</code> placeholders आणि parameter tuples मधून bind होतात. त्यामुळे username, dates, names, ids किंवा search string SQL syntax म्हणून execute होत नाहीत. उदा.:</p>
+      <pre>cursor.execute(
+    "SELECT id FROM receipts WHERE vendor_name = ? AND date = ?",
+    (vendor_name, receipt_date)
+)</pre>
+      <p>Bulk delete मध्ये <code>?</code> placeholders ची संख्या list length वरून तयार केली जाते आणि actual ids वेगळे parameters म्हणून bind होतात. SQL value concatenate होत नाही. मात्र dynamic SQL/identifiers वाढवल्यास त्यासाठी fixed allowlist वापरणे आवश्यक. Search मधील <code>LIKE ?</code> सुरक्षित binding आहे, तरी wildcard semantics लागू राहतात.</p>
+      <h3>CSV/XLSX Export</h3>
+      <ul>
+        <li><code>export_receipts_csv()</code> ۽ <code>export_receipts_excel()</code> हे <code>SELECT * FROM receipts ORDER BY id DESC</code> करून rows memory मध्ये आणतात आणि connection बंद करतात.</li>
+        <li><code>raw_json</code> parse करून items चे summary text तयार होते; CSV मध्ये UTF-8 BOM आणि CRLF वापरले आहे जेणेकरून Excel मध्ये Devanagari नीट दिसेल.</li>
+        <li>XLSX साठी XlsxWriter वापरून formatted workbook आणि total formula बनते. XlsxWriter नसेल तर fallback CSV bytes ला XLSX content-type/filename देतो—हे खरे XLSX नाही, interview मध्ये fallback limitation म्हणून सांगावे.</li>
+        <li>ही endpoints receipts export करतात; Khata/inventory/expenses साठी या functions मध्ये export नाही.</li>
+      </ul>
+      <h3>GitOps ledger snapshots</h3>
+      <p><code>app.py</code> local startup ला <code>git_auto_sync.start_background_thread(interval_seconds=4)</code> सुरू करतो. <code>export_live_snapshot()</code> SQLite मधून receipts, Khata, inventory, expenses आणि tombstones वाचून <code>data/live_ledger_snapshot.json</code> लिहितो. <code>sync_cycle()</code> Git status बदल असल्यास <code>git add -A</code> व commit करतो, unpushed commit असल्यास internet तपासून <code>origin/main</code> push करतो. JSON मध्ये customer/व्यवसाय डेटा असू शकतो; Git-tracked repository मध्ये वैयक्तिक/व्यवसाय माहिती ठेवणे data privacy risk आहे. <code>.gitignore</code> मध्ये database files exclude आहेत, पण JSON snapshot directory excluded नाही.</p>
+      <div class="callout"><strong>Deployment:</strong> Vercel वर DB <code>/tmp/ledger.db</code> मध्ये आहे. Serverless instance/cold start नंतर filesystem टिकेल याची हमी नाही. त्यामुळे Vercel साठी persistent production database गरजेचा; स्थानिक GitOps sync हा managed database चा पर्याय नाही.</div>
+    </section>
+
+    <section id="apis" class="page-start">
+      <h2>८. FastAPI REST / WebSocket Routes आणि Pydantic Models</h2>
+      <p>खालील primary <code>/api/…</code> routes आहेत. Code शेवटी प्रत्येक API route चा <code>/api</code> prefix काढून alias जोडतो; काही endpoints चे explicit aliases सुद्धा आहेत. OCR/voice/export सारख्या अनेक जुन्या path aliases आहेत—इथे canonical route व महत्त्वाचे aliases दिले आहेत.</p>
+      <table>
+        <thead><tr><th>Method / route</th><th>Handler / model</th><th>काम</th></tr></thead>
+        <tbody>
+          <tr><td><code>POST /api/login</code></td><td><code>login</code> · <code>LoginRequest(username,password)</code></td><td>Login, role/phone परत करणे.</td></tr>
+          <tr><td><code>POST /api/auth/register</code>, <code>/api/register</code></td><td><code>register_user</code> · <code>RegisterRequest</code></td><td>User registration व shop name/phone save.</td></tr>
+          <tr><td><code>POST /api/auth/forgot-password</code>, <code>/api/forgot-password</code></td><td><code>forgot_password</code> · <code>ForgotPasswordRequest</code></td><td>Username/phone lookup करून password बदलणे.</td></tr>
+          <tr><td><code>GET /api/shop/settings</code>, <code>/api/shop-settings</code></td><td><code>get_shop_settings</code></td><td>Shop profile settings.</td></tr>
+          <tr><td><code>POST /api/shop/settings</code>, <code>/api/shop-settings</code></td><td><code>save_shop_settings</code> · <code>ShopSettingsRequest</code></td><td>Shop profile values save करणे.</td></tr>
+          <tr><td><code>GET /api/dashboard</code></td><td><code>get_dashboard_metrics</code></td><td>Sales, bills, Khata, expenses, low stock, recent receipts metrics.</td></tr>
+          <tr><td><code>POST /api/ocr</code>, <code>/api/scan-receipt</code> (आणि aliases)</td><td><code>process_ocr</code> · multipart <code>file</code> किंवा JSON <code>image_data</code></td><td>Receipt image OCR; response मध्ये parsed receipt, duplicate/stock deduction info.</td></tr>
+          <tr><td><code>GET /api/ocr</code>, <code>/api/scan-receipt</code></td><td><code>get_ocr_info</code></td><td>OCR service status/input format.</td></tr>
+          <tr><td><code>POST /api/voice-billing</code></td><td><code>process_voice_billing</code> · <code>VoiceBillRequest</code></td><td>Transcript/audio वरून receipt parse व save.</td></tr>
+          <tr><td><code>POST /api/tts</code></td><td><code>generate_tts</code> · <code>TTSRequest(text,voice)</code></td><td>Edge neural TTS, Google TTS fallback.</td></tr>
+          <tr><td><code>GET /api/export/csv</code>, <code>/api/receipts/export-csv</code></td><td><code>export_receipts_csv</code></td><td>Receipt CSV download.</td></tr>
+          <tr><td><code>GET /api/export-excel</code>, <code>/api/export/excel</code>, <code>/api/receipts/export-excel</code></td><td><code>export_receipts_excel</code></td><td>Receipt XLSX download/fallback.</td></tr>
+          <tr><td><code>GET /api/receipts?search=…</code></td><td><code>get_receipts</code></td><td>Receipt list/search.</td></tr>
+          <tr><td><code>POST /api/receipts</code></td><td><code>save_or_update_receipt</code> · <code>ReceiptSaveRequest</code></td><td>Receipt create/update, duplicate check, stock deduction.</td></tr>
+          <tr><td><code>DELETE /api/receipts/{receipt_id}</code>; <code>POST /api/receipts/bulk-delete</code>; <code>DELETE /api/receipts/all</code></td><td><code>delete_receipt</code>, <code>bulk_delete_receipts</code>, <code>delete_all_receipts</code> · <code>BulkDeleteReceiptsRequest</code></td><td>Receipt delete व tombstone.</td></tr>
+          <tr><td><code>GET /api/receipts/tombstones</code></td><td><code>get_receipt_tombstones</code></td><td>Deleted ids/signatures sync clients ला.</td></tr>
+          <tr><td><code>GET/POST /api/khata</code>, <code>/api/customers</code></td><td><code>get_khata</code>, <code>add_khata_entry</code> · <code>KhataEntryRequest</code></td><td>Khata transactions व per-customer balance view.</td></tr>
+          <tr><td><code>DELETE /api/khata/{entry_id}</code>; <code>POST /api/khata/bulk-delete</code>; <code>DELETE /api/khata/all</code></td><td><code>delete_khata_entry</code>, <code>bulk_delete_khata</code>, <code>delete_all_khata</code> · <code>BulkDeleteKhataRequest</code></td><td>Khata delete + tombstone.</td></tr>
+          <tr><td><code>GET /api/khata/tombstones</code></td><td><code>get_khata_tombstones</code></td><td>Deleted Khata IDs/signatures.</td></tr>
+          <tr><td><code>GET/POST /api/inventory</code>; <code>POST /api/inventory/reset-defaults</code>; <code>DELETE /api/inventory/{item_id}</code></td><td><code>get_inventory</code>, <code>add_inventory_item</code> · <code>InventoryItemRequest</code>, <code>reset_default_inventory</code>, <code>delete_inventory_item</code></td><td>Inventory read/add/reset/delete.</td></tr>
+          <tr><td><code>GET/POST /api/expenses</code>; <code>DELETE /api/expenses/{expense_id}</code></td><td><code>get_expenses</code>, <code>add_expense</code> · <code>ExpenseRequest</code>, <code>delete_expense</code></td><td>Expense CRUD (read/create/delete).</td></tr>
+          <tr><td><code>POST /api/sync</code></td><td><code>sync_client_data</code> · <code>SyncDataRequest</code></td><td>Offline client receipts/Khata/expenses/settings restore, duplicate filter, tombstone propagation.</td></tr>
+          <tr><td><code>POST /api/rag-chat</code>, <code>/api/chat</code>, <code>/chat</code></td><td><code>rag_chat</code> · <code>RAGChatRequest</code></td><td>Ledger context answer आणि काही text/audio transaction actions.</td></tr>
+          <tr><td><code>GET /api/health</code></td><td><code>health_check</code></td><td>Health/status response.</td></tr>
+          <tr><td><code>GET /api/server-info</code>, <code>/server-info</code></td><td><code>get_server_info</code></td><td>Local IP/mobile URL माहिती.</td></tr>
+          <tr><td><code>WS /api/live-chat</code></td><td><code>live_chat</code> · WebSocket messages JSON text</td><td>Gemini Live bidirectional bridge; browser frames ↔ Gemini upstream.</td></tr>
+        </tbody>
+      </table>
+      <h3>इतर defined Pydantic models</h3>
+      <table>
+        <thead><tr><th>Model</th><th>मुख्य fields</th><th>स्थिती</th></tr></thead>
+        <tbody>
+          <tr><td><code>NewUserRequest</code></td><td><code>username, password, role='Staff', phone=''</code></td><td>Defined आहे; सध्याच्या route मध्ये वापरलेले नाही.</td></tr>
+          <tr><td><code>ReceiptSaveRequest</code></td><td><code>id?, vendor_name, date?, category='General', items=[], grand_total, username='admin'</code></td><td>Receipt POST.</td></tr>
+          <tr><td><code>SyncDataRequest</code></td><td><code>receipts?, khata?, customers?, expenses?, shop_settings?, deleted_receipt_ids?, deleted_khata_ids?</code></td><td>Sync POST; nested entries generic dictionaries.</td></tr>
+          <tr><td><code>RAGChatRequest</code></td><td><code>message, audio_data?, mime_type, chat_history, lang, voice_output, username</code></td><td>RAG chat POST.</td></tr>
+          <tr><td><code>ShopSettingsRequest</code></td><td><code>shop_name, owner_name, phone, upi_id, address, gemini_api_key?</code></td><td><code>save_shop_settings</code> च्या प्रत्यक्ष code मध्ये shop profile fields save होतात; gemini key field write होत नाही.</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section id="ai" class="page-start">
+      <h2>९. OCR, RAG AI Business Studio, Voice Billing आणि TTS</h2>
+      <h3>Multimodal OCR: Gemini Vision / Cloud Vision</h3>
+      <ol>
+        <li><code>process_ocr()</code> multipart upload किंवा JSON base64 <code>image_data</code> स्वीकारते आणि <code>_execute_ocr_bytes()</code> कडे पाठवते.</li>
+        <li>Input लहान/रिकामा असल्यास controlled failure response. SHA-256 digest आधी receipts मध्ये शोधला जातो; आधीचा bill असल्यास parsed data पुन्हा return होते.</li>
+        <li>Gemini keys environment/secrets/shop settings मधून <code>get_api_keys_pool()</code> गोळा होतात. Image EXIF orientation, RGB, 1600px thumbnail, autocontrast, contrast/sharpness enhancement लागू होतात.</li>
+        <li>Prompt Devanagari मधील item, quantity, unit rate, line total, vendor/date/grand total JSON मागतो. Model chain <code>OCR_MODELS</code> वर direct REST API, नंतर SDK fallback, multiple keys/models आणि retry वापरते.</li>
+        <li>Gemini अनुपलब्ध/अयशस्वी झाल्यास Google Cloud Vision <code>document_text_detection</code> text देतो; local heuristic parser त्यातून structure तयार करतो.</li>
+        <li><code>clean_json_str()</code> code fences/Devanagari digits स्वच्छ करते, rate-total values reconcile करते, grand total पुन्हा तपासते. Semantic duplicate check नंतर receipt insert, inventory match/deduction, optional Khata credit insert.</li>
+      </ol>
+      <p class="note">Implementation मध्ये Gemini generative multimodal API आणि Cloud Vision Document Text Detection आहेत. Source मध्ये ViT model स्वतः train/host केल्याचा code नाही; interview मध्ये बाह्य AI service integration म्हणून वर्णन करा.</p>
+      <h3>RAG AI Business Studio — live SQLite context</h3>
+      <ol>
+        <li><code>rag_chat()</code> SQLite aggregate queries ne total/today sales, bill count, recent receipts, Khata credit/payment totals, per-customer balances, inventory/low-stock, expenses, recent expenses, shop settings fetch करते.</li>
+        <li>Python <code>db_context</code> string मध्ये store profile + current ledger figures format होतात. Specific common questions (sales, low stock, dues, shop details) fast-path deterministic answers देऊ शकतात.</li>
+        <li>General question Gemini call-kade gele tar <code>is_store_query</code> predicate ne store-specific query asel tarch live <code>db_context</code> prompt ला जोडला जातो; मागील चार chat turns पर्यंत context जोडतो.</li>
+        <li>AI ला raw SQL generate/execute karayla det nahi. App-known action phrase (credit/payment/expense) parse करून parameterized INSERT करते; audio branch Gemini मधून action JSON मागते आणि amount valid असल्यास write करते.</li>
+        <li>Gemini unavailable असल्यास deterministic answer/fallback text वापरला जातो. त्यामुळे “RAG” येथे retrieval म्हणजे SQL queries मधून context gather करून prompt grounding; embeddings/vector DB/semantic index नाही.</li>
+      </ol>
+      <h3>Voice Billing: Web Speech API + server parsing</h3>
+      <ul>
+        <li>Browser <code>SpeechRecognition</code>/<code>webkitSpeechRecognition</code> continuous/interim Marathi transcript तयार करतो; UI मध्ये transcript edit/confirm करू शकतो.</li>
+        <li><code>MediaRecorder</code> audio capture करून Blob ला base64 data URL बनवतो; browser capability नसेल तर transcript-only mode राहतो.</li>
+        <li><code>submitVoiceBilling()</code> <code>transcript</code>, <code>audio_data</code>, <code>mime_type</code>, <code>username</code> JSON ने <code>/api/voice-billing</code> call करतो.</li>
+        <li>Backend प्रथम configured Gemini वापरून transcript/audio चे bill JSON बनवतो; local NLP parser Marathi/English number words, quantity/unit आणि known kirana items parse करण्याचा fallback देतो.</li>
+        <li>Valid items असतील तर receipt + inventory deduction + spoken credit असल्यास Khata append एका DB connection मध्ये commit होतात. UI returned bill render करून local storage मध्येही ठेवतो.</li>
+      </ul>
+      <h3>Text-to-Speech व Gemini Live</h3>
+      <ul>
+        <li><code>POST /api/tts</code> voice/lang निवडते, markdown table ला बोलण्यायोग्य वाक्यांमध्ये बदलते, text 750 characters पर्यंत मर्यादित करते.</li>
+        <li>Edge-TTS <code>edge_tts.Communicate</code> audio stream 6-sec timeout मध्ये fetch; failure/timeout হলে Google Translate TTS chunked fallback. දෙन्ही failure वर client fallback text परतते.</li>
+        <li><code>WS /api/live-chat</code> Gemini Live upstream session ला audio modality, input/output transcription आणि system language instruction देऊन browser ↔ Gemini text frames proxy करते. Endpoint code उपलब्ध आहे; वर्तमान frontend JS मधून active WebSocket invocation आढळत नाही.</li>
+      </ul>
+    </section>
+
+    <section id="auth">
+      <h2>१०. PBKDF2-SHA256 व RBAC</h2>
+      <h3>Password hashing</h3>
+      <pre>hashlib.pbkdf2_hmac(
+    'sha256',
+    password.encode('utf-8'),
+    b'salt_verna_bcrypt_layer',
+    100000
+).hex()</pre>
+      <p><code>hash_password_secure()</code> PBKDF2-HMAC-SHA256 100,000 iterations करते आणि hex digest साठवते. Login वेळी input password पुन्हा hash करून stored digest बरोबर compare होतो. PBKDF2 हा deliberately slow key-derivation algorithm आहे, पण इथे salt hard-coded आणि प्रत्येक user साठी समान आहे; per-user cryptographically random salt + encoded algorithm/iteration metadata किंवा Argon2id वापरणे अधिक योग्य.</p>
+      <h3>RBAC — अंमलबजावणी आणि प्रत्यक्ष मर्यादा</h3>
+      <ul>
+        <li><code>users.role</code> मध्ये role field आहे; registration request role accept करते आणि login response मध्ये role परत करतो.</li>
+        <li>Protected route साठी OAuth/JWT/session dependency किंवा <code>Depends()</code> आधारित permission check दिसत नाही. अनेक request models मधील <code>username='admin'</code> ही client-supplied label आहे; secure identity proof नाही.</li>
+        <li>Registration ला दिलेला role verify/admin-only gate नाही. त्यामुळे database role field असला तरी पूर्ण RBAC लागू आहे असे म्हणू नये.</li>
+        <li>Code मध्ये hard-coded master login fallback/demo credentials आहेत. README स्वतः production मध्ये हे बदलणे/काढणे सांगतो. वापरण्यापूर्वी production safety सुधारणा आवश्यक.</li>
+      </ul>
+      <div class="callout"><strong>Interview wording:</strong> “Role metadata आणि role response implement केले आहेत; मात्र सध्याच्या backend मध्ये route-level authorization पूर्ण नाही. Production मध्ये authenticated principal, secure session/JWT, role permission dependency, password policy आणि per-user salt जोडेन.”</div>
+    </section>
+
+    <section id="pitch" class="page-start">
+      <h2>११. १-मिनिट Project Introduction</h2>
+      <div class="callout">
+        <p>“माझा project <strong>VernaLedger.AI</strong> हा भारतीय किराणा दुकाने आणि लहान व्यापाऱ्यांसाठीचा Marathi-first digital billing आणि ledger platform आहे. Frontend Vanilla JavaScript PWA आहे आणि backend FastAPI वर आहे; local deployment मध्ये SQLite WAL database वापरतो. दुकानदार receipt फोटो upload केल्यावर Gemini multimodal API receipt मधील वस्तू, quantity आणि amount JSON मध्ये काढते; आवश्यकतेनुसार Cloud Vision fallback आणि local parsing देखील आहे. Voice billing मध्ये browser Web Speech API transcript तयार करते आणि backend Gemini किंवा local NLP वापरून bill बनवतो. Receipt save करताना inventory deduction आणि credit bill असल्यास customer Khata entry एकाच SQLite connection वर commit करण्याचा प्रयत्न आहे. Dashboard आणि AI Business Studio live SQLite sales, dues, stock आणि expenses वर आधारित metrics/context वापरतात. CSV/XLSX export आणि offline localStorage-to-server sync देखील आहे. माझ्या technical focus मध्ये SQL parameterization, schema/data consistency, duplicate handling, transactions, SQLite durability आणि production security मधील सुधारणा यांचा समावेश आहे.”</p>
+      </div>
+    </section>
+
+    <section id="sql-qa">
+      <h2>१२. SQL / SQLite Interview प्रश्नोत्तरे — १५</h2>
+      <div class="qa"><h4>१. Receipt table चा primary key कोणता आणि AUTOINCREMENT का?</h4><p><strong>उत्तर:</strong> <code>receipts.id INTEGER PRIMARY KEY AUTOINCREMENT</code>. प्रत्येक bill ला stable numeric identifier मिळतो. SQLite rowid reuse रोखण्याची गरज असेल तेव्हाच AUTOINCREMENT आवश्यक; त्याचा अतिरिक्त overhead असतो.</p></div>
+      <div class="qa"><h4>२. Receipt मधील items वेगळ्या table मध्ये का नाहीत? Trade-off काय?</h4><p><strong>उत्तर:</strong> सध्या <code>raw_json TEXT</code> मध्ये items पूर्ण JSON म्हणून आहेत. Insertion/export सोपे आणि flexible; पण item-level SQL joins, constraints, reporting, indexing कठीण. Normalized <code>receipt_items(receipt_id FK, item_name, qty, unit_price, line_total)</code> table analytics व integrity साठी चांगली.</p></div>
+      <div class="qa"><h4>३. <code>customer_khata</code> मध्ये outstanding balance कसा काढला जातो?</h4><p><strong>उत्तर:</strong> <code>Credit Given</code> amount ची बेरीज वजा <code>Payment Received</code> ची बेरीज. <code>get_khata()</code> ग्राहकनिहाय Python मध्ये sum करते; dashboard aggregate संपूर्ण दुकानासाठी SQL <code>SUM()</code> वापरतो. Customer foreign key नाही.</p></div>
+      <div class="qa"><h4>४. Schema मध्ये कोणती foreign key constraints आहेत?</h4><p><strong>उत्तर:</strong> एकही declared FK नाही. Receipts व Khata मध्ये customer relation नावाने/JSON ने आहे; inventory deduction receipt items वर fuzzy name match करून होते. त्यामुळे DB referential integrity enforced नाही.</p></div>
+      <div class="qa"><h4>५. SQL injection कसे कमी केले आहे?</h4><p><strong>उत्तर:</strong> User values साठी sqlite3 parameter binding (<code>?</code>) वापरले आहे. Search pattern सुद्धा parameter आहे. Bulk deletion मध्ये code-generated placeholder count असतो आणि IDs bound values असतात. Dynamic identifiers concatenate करू नयेत.</p></div>
+      <div class="qa"><h4>६. <code>LIKE ?</code> query parameterized असूनही काय काळजी?</h4><p><strong>उत्तर:</strong> SQL injection होत नाही, पण <code>%</code> आणि <code>_</code> search wildcards म्हणून interpret होतात. Literal contains search अपेक्षित असल्यास त्यांना escape करून <code>ESCAPE</code> clause वापरणे; मोठ्या dataset वर सामान्य B-tree index <code>%term%</code> ला सहसा मदत करत नाही.</p></div>
+      <div class="qa"><h4>७. <code>idx_receipts_image_hash</code> कोणती query जलद करतो?</h4><p><strong>उत्तर:</strong> <code>WHERE image_hash = ?</code> duplicate receipt lookup. पण <code>image_hash</code> unique नाही; index performance देतो, duplicate uniqueness enforce करत नाही.</p></div>
+      <div class="qa"><h4>८. Delete tombstone कशासाठी?</h4><p><strong>उत्तर:</strong> Client local copy जुन्या sync मध्ये परत पाठवू शकतो. <code>deleted_receipts</code>/<code>deleted_khata</code> deleted ids/signatures जतन करतात; sync deleted ids/signatures filter करून resurrection रोखण्याचा प्रयत्न करते. हे soft-delete metadata आहे; मूळ row तरी physically delete होतो.</p></div>
+      <div class="qa"><h4>९. <code>SUM()</code> रिकाम्या table वर काय परत करते?</h4><p><strong>उत्तर:</strong> SQLite <code>SUM()</code> empty input वर <code>NULL</code>. Code <code>or 0.0</code> किंवा <code>COALESCE(SUM(amount), 0)</code> ने 0 बनवतो. <code>COUNT(*)</code> मात्र 0 देते.</p></div>
+      <div class="qa"><h4>१०. <code>ABS(grand_total - ?) &lt; 0.01</code> duplicate check का?</h4><p><strong>उत्तर:</strong> Floating point <code>REAL</code> values च्या अचूक समानतेऐवजी 1 पैशांपेक्षा कमी tolerance वापरतो. Monetary data साठी दीर्घकाळ टिकणारा पर्याय integer paise मध्ये store करणे, ज्याने rounding ambiguity कमी होते.</p></div>
+      <div class="qa"><h4>११. SQLite WAL चे फायदे आणि मर्यादा?</h4><p><strong>उत्तर:</strong> Write-Ahead Logging readers ना writer चालू असताना वाचू देतो आणि काही concurrency सुधारतो. तरी SQLite single-writer oriented आहे; network filesystem/serverless shared concurrent writes साठी मोठ्या scale वर client-server DB चांगला.</p></div>
+      <div class="qa"><h4>१२. ACID transaction मध्ये bill save वेळी कोणते writes एकत्र आहेत?</h4><p><strong>उत्तर:</strong> OCR/मुख्य voice path मध्ये receipt insert, <code>shop_inventory</code> stock updates आणि optional Khata insert एकाच connection वर असून शेवटी commit केले जातात. Explicit BEGIN/rollback abstraction नाही; production hardening मध्ये transaction context व failure tests जोडावेत.</p></div>
+      <div class="qa"><h4>१३. Dashboard query ला JOIN लागतो का?</h4><p><strong>उत्तर:</strong> नाही. वेगवेगळ्या tables वर स्वतंत्र <code>SUM</code>/<code>COUNT</code> SELECTs आहेत. Query count जास्त होतो पण result logic स्पष्ट आहे. एकाच consistent snapshot हवा असल्यास read transaction; performance आवश्यक असेल तर aggregate query design/indices विचारात घेता येतात.</p></div>
+      <div class="qa"><h4>१४. SQLite मध्ये migration कशी केली आहे?</h4><p><strong>उत्तर:</strong> <code>init_db()</code> <code>PRAGMA table_info(receipts)</code> पाहून <code>image_hash</code>/<code>stock_deducted</code> नसल्यास <code>ALTER TABLE ADD COLUMN</code> करते. हे inline lightweight migration आहे; versioned schema migration framework नाही.</p></div>
+      <div class="qa"><h4>१५. User role column असूनही RBAC पूर्ण का नाही?</h4><p><strong>उत्तर:</strong> <code>role</code> value database मधून वाचून response मध्ये येतो, पण routes वर authenticated user dependency किंवा role permission check नाही. त्यामुळे route authorization प्रत्यक्ष enforce होत नाही. OAuth/JWT/session identity आणि role guard आवश्यक आहे.</p></div>
+    </section>
+
+    <section id="arch-qa" class="page-start">
+      <h2>१३. General Architecture / AI / FastAPI प्रश्नोत्तरे — १०</h2>
+      <div class="qa"><h4>१. Frontend आणि backend वेगळे कसे काम करतात?</h4><p><strong>उत्तर:</strong> Static HTML/CSS/Vanilla JS SPA <code>public/</code> मधून serve होते. JavaScript JSON/multipart REST calls FastAPI routes कडे पाठवतो. FastAPI validation, SQLite, AI provider calls व response shaping करते.</p></div>
+      <div class="qa"><h4>२. Vercel routing local routing पेक्षा कशी वेगळी?</h4><p><strong>उत्तर:</strong> Local मध्ये Uvicorn <code>api.index.app</code> थेट चालवतो. Vercel <code>vercel.json</code> rewrites ने API URL ला <code>api/index.py</code> serverless function आणि <code>__path__</code> query कडे नेतो; middleware path normalize करते.</p></div>
+      <div class="qa"><h4>३. OCR pipeline चे stages सांगा.</h4><p><strong>उत्तर:</strong> Upload → image hash duplicate check → EXIF/contrast/resize preprocessing → Gemini multimodal structured JSON → Cloud Vision/local parser fallback → JSON normalization → semantic duplicate check → receipt/stock/optional Khata commit.</p></div>
+      <div class="qa"><h4>४. RAG मध्ये retrieval कसा होतो? Vector DB आहे का?</h4><p><strong>उत्तर:</strong> SQLite SQL aggregates व lists मधून current sales, dues, inventory, expenses, settings fetch होतात. Store-related query असेल तर formatted context Gemini prompt मध्ये जोडतो. Embeddings किंवा vector database नाही; हा SQL-grounded contextual prompting approach आहे.</p></div>
+      <div class="qa"><h4>५. AI ला थेट database access दिला आहे का?</h4><p><strong>उत्तर:</strong> नाही. App code आधी data read करून text context बनवतो. Transaction actions ठरावीक phrase/action parsing नंतर backend चे parameterized INSERT करतात; model-generated SQL execute होत नाही.</p></div>
+      <div class="qa"><h4>६. Voice Billing मध्ये browser आणि server ची जबाबदारी काय?</h4><p><strong>उत्तर:</strong> Browser Web Speech API transcript देते आणि MediaRecorder audio capture करू शकतो. Server Gemini audio/text parsing किंवा local Marathi NLP fallback करतो; structured items validate/normalize केल्यानंतर receipt save व stock deduction करतो.</p></div>
+      <div class="qa"><h4>७. Gemini failure कसा handle होतो?</h4><p><strong>उत्तर:</strong> OCR मध्ये अनेक models/keys आणि Cloud Vision/local parser fallback आहेत. Voice billing मध्ये model cascade व local transcript parser आहे. RAG मध्ये fast paths किंवा deterministic fallback responses आहेत. Provider errors logs मध्ये येतात, पण काही endpoints graceful warning JSON देतात.</p></div>
+      <div class="qa"><h4>८. Pydantic चा उपयोग काय?</h4><p><strong>उत्तर:</strong> Request body चे structure/type validation आणि defaults. उदा. login, receipt save, inventory/expense, sync, RAG. OCR image upload साठी FastAPI <code>UploadFile</code> आणि multipart handling आहे. Validation model असणे म्हणजे authentication/authorization मिळते असे नाही.</p></div>
+      <div class="qa"><h4>९. Client offline persistence कशी आहे आणि तिची मर्यादा काय?</h4><p><strong>उत्तर:</strong> Receipts/Khata/expenses/settings व pending deletions browser <code>localStorage</code> मध्ये cache होतात; <code>syncLocalDataToServer()</code> data <code>/api/sync</code> ला पाठवते. Service worker current code cache clear करून unregister करतो व fetch network ला pass-through करतो; त्यामुळे पूर्ण offline PWA guarantee नाही.</p></div>
+      <div class="qa"><h4>१०. Production-ready करण्यासाठी प्रथम काय बदलाल?</h4><p><strong>उत्तर:</strong> Persistent managed DB, authenticated/authorized API, random per-user password salts, demo/master credentials removal, HTTPS/CORS allowlist, secrets management, versioned migrations, explicit transaction boundaries, schema FKs/CHECKs, integration/AI failure tests, snapshot privacy protections.</p></div>
+    </section>
+
+    <section id="truths">
+      <h2>१४. Interview मध्ये नमूद करावयाच्या Implementation Truths</h2>
+      <ul>
+        <li>README मध्ये SQLite ला “ACID Ledger” म्हटले असले तरी वास्तविक guarantee deployment storage वर अवलंबून; Vercel <code>/tmp</code> ephemeral आहे.</li>
+        <li>“Offline-friendly” localStorage cache व sync आहे; service worker हा cache/offline-first worker नाही आणि स्वतः unregister होतो.</li>
+        <li>Current backend table schema मध्ये FKs/NOT NULL/amount CHECK constraints फार कमी/नाहीत; column definitions मध्ये PK/DEFAULT शिवाय constraints घोषित नाहीत.</li>
+        <li>SQL JOINs किंवा dedicated customers/sales/roles tables नाहीत; Khata balance आणि काही report calculations Python मध्ये होतात.</li>
+        <li>PBKDF2 digest hard-coded shared salt वापरतो; demo master credentials login fallback मध्ये आहेत; production authorization incomplete.</li>
+        <li>GitOps snapshot tracked JSON file मध्ये ledger/PII data commit/push होऊ शकतो; privacy review/exclusion/encryption policy आवश्यक.</li>
+        <li>WebSocket backend route implement आहे, पण public frontend client code मध्ये active usage evidence नाही.</li>
+        <li>Receipt duplicate detection application-level heuristic; DB UNIQUE constraint नाही, concurrent requests duplicate insert race करू शकतात.</li>
+      </ul>
+      <div class="footer">Source of truth: repository implementation at the time this guide was generated. Interview answer मध्ये implemented behavior आणि proposed production improvements वेगळे सांगा.</div>
+    </section>
+  </main>
+</body>
+</html>
